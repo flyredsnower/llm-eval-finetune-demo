@@ -1,0 +1,13 @@
+inspect-ai
+anthropic
+torch
+transformers
+peft
+trl
+datasets
+accelerate
+pandas
+pyarrow
+scipy
+numpy
+huggingface_hub

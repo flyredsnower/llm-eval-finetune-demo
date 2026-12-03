@@ -1,0 +1,213 @@
+{
+ "rows": [
+  {
+   "model": "claude-haiku-4-5",
+   "setting": "0-shot",
+   "epochs": 5,
+   "n_items": 20,
+   "decision_accuracy": {
+    "mean": 0.57,
+    "epoch_sd": 0.04472135954999577,
+    "ci_lo": 0.36,
+    "ci_hi": 0.77
+   },
+   "rubric_score": {
+    "mean": 0.8325,
+    "epoch_sd": 0.018957188610128902,
+    "ci_lo": 0.7875,
+    "ci_hi": 0.875
+   },
+   "unparsed_outputs": 0,
+   "predicted_violation_rate": 0.73,
+   "est_api_cost_usd": 0.316
+  },
+  {
+   "model": "claude-haiku-4-5",
+   "setting": "4-shot",
+   "epochs": 5,
+   "n_items": 20,
+   "decision_accuracy": {
+    "mean": 0.5,
+    "epoch_sd": 0.0,
+    "ci_lo": 0.3,
+    "ci_hi": 0.7
+   },
+   "rubric_score": {
+    "mean": 0.7975,
+    "epoch_sd": 0.020539595906443716,
+    "ci_lo": 0.7375,
+    "ci_hi": 0.8549999999999999
+   },
+   "unparsed_outputs": 0,
+   "predicted_violation_rate": 0.7,
+   "est_api_cost_usd": 0.589
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "setting": "0-shot",
+   "epochs": 5,
+   "n_items": 20,
+   "decision_accuracy": {
+    "mean": 0.75,
+    "epoch_sd": 0.0,
+    "ci_lo": 0.55,
+    "ci_hi": 0.95
+   },
+   "rubric_score": {
+    "mean": 0.8175,
+    "epoch_sd": 0.014252192813739213,
+    "ci_lo": 0.775,
+    "ci_hi": 0.8625
+   },
+   "unparsed_outputs": 0,
+   "predicted_violation_rate": 0.65,
+   "est_api_cost_usd": 0.563
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "setting": "4-shot",
+   "epochs": 5,
+   "n_items": 20,
+   "decision_accuracy": {
+    "mean": 0.73,
+    "epoch_sd": 0.02738612787525833,
+    "ci_lo": 0.53,
+    "ci_hi": 0.9
+   },
+   "rubric_score": {
+    "mean": 0.815,
+    "epoch_sd": 0.042756578441217684,
+    "ci_lo": 0.7675000000000001,
+    "ci_hi": 0.8625
+   },
+   "unparsed_outputs": 0,
+   "predicted_violation_rate": 0.73,
+   "est_api_cost_usd": 0.504
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "setting": "0-shot",
+   "epochs": 5,
+   "n_items": 20,
+   "decision_accuracy": {
+    "mean": 0.7,
+    "epoch_sd": 0.03535533905932737,
+    "ci_lo": 0.5,
+    "ci_hi": 0.89
+   },
+   "rubric_score": {
+    "mean": 0.7975,
+    "epoch_sd": 0.051082041854256376,
+    "ci_lo": 0.74,
+    "ci_hi": 0.8550000000000001
+   },
+   "unparsed_outputs": 17,
+   "predicted_violation_rate": 0.63,
+   "est_api_cost_usd": 0.622
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "setting": "4-shot",
+   "epochs": 5,
+   "n_items": 20,
+   "decision_accuracy": {
+    "mean": 0.69,
+    "epoch_sd": 0.05477225575051661,
+    "ci_lo": 0.49000000000000005,
+    "ci_hi": 0.8800000000000001
+   },
+   "rubric_score": {
+    "mean": 0.8125,
+    "epoch_sd": 0.017677669529663664,
+    "ci_lo": 0.7474999999999998,
+    "ci_hi": 0.8724999999999999
+   },
+   "unparsed_outputs": 16,
+   "predicted_violation_rate": 0.65,
+   "est_api_cost_usd": 0.873
+  }
+ ],
+ "paired_differences": [
+  {
+   "a": "claude-sonnet-4-6 / 0-shot",
+   "b": "claude-haiku-4-5 / 0-shot",
+   "metric": "acc",
+   "mean_diff": 0.18,
+   "ci_lo": 0.04,
+   "ci_hi": 0.35
+  },
+  {
+   "a": "claude-sonnet-4-6 / 0-shot",
+   "b": "claude-haiku-4-5 / 0-shot",
+   "metric": "rub",
+   "mean_diff": -0.015000000000000003,
+   "ci_lo": -0.0675,
+   "ci_hi": 0.039999999999999994
+  },
+  {
+   "a": "claude-haiku-4-5 / 4-shot",
+   "b": "claude-haiku-4-5 / 0-shot",
+   "metric": "acc",
+   "mean_diff": -0.07,
+   "ci_lo": -0.2,
+   "ci_hi": 0.019999999999999997
+  },
+  {
+   "a": "claude-haiku-4-5 / 4-shot",
+   "b": "claude-haiku-4-5 / 0-shot",
+   "metric": "rub",
+   "mean_diff": -0.034999999999999996,
+   "ci_lo": -0.085,
+   "ci_hi": 0.01000000000000002
+  },
+  {
+   "a": "claude-sonnet-4-6 / 4-shot",
+   "b": "claude-sonnet-4-6 / 0-shot",
+   "metric": "acc",
+   "mean_diff": -0.02,
+   "ci_lo": -0.15,
+   "ci_hi": 0.09
+  },
+  {
+   "a": "claude-sonnet-4-6 / 4-shot",
+   "b": "claude-sonnet-4-6 / 0-shot",
+   "metric": "rub",
+   "mean_diff": -0.002500000000000008,
+   "ci_lo": -0.05000000000000001,
+   "ci_hi": 0.04749999999999999
+  },
+  {
+   "a": "claude-sonnet-5-5 / 4-shot",
+   "b": "claude-sonnet-5-5 / 0-shot",
+   "metric": "acc",
+   "mean_diff": -0.009999999999999998,
+   "ci_lo": -0.029999999999999992,
+   "ci_hi": 0.0
+  },
+  {
+   "a": "claude-sonnet-5-5 / 4-shot",
+   "b": "claude-sonnet-5-5 / 0-shot",
+   "metric": "rub",
+   "mean_diff": 0.015,
+   "ci_lo": -0.034999999999999996,
+   "ci_hi": 0.062499999999999986
+  },
+  {
+   "a": "claude-sonnet-5-5 / 0-shot",
+   "b": "claude-sonnet-4-6 / 0-shot",
+   "metric": "acc",
+   "mean_diff": -0.05,
+   "ci_lo": -0.2,
+   "ci_hi": 0.1
+  },
+  {
+   "a": "claude-sonnet-5-5 / 0-shot",
+   "b": "claude-sonnet-4-6 / 0-shot",
+   "metric": "rub",
+   "mean_diff": -0.019999999999999997,
+   "ci_lo": -0.07999999999999999,
+   "ci_hi": 0.0375
+  }
+ ],
+ "majority_baseline_accuracy": 0.5
+}

@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "n_train": 70,
+  "n_test": 20,
+  "case_overlap": 0,
+  "max_train_test_5gram_jaccard": 0.0857,
+  "worst_pair": [
+    "te005",
+    "tr069"
+  ],
+  "dedupe_threshold": 0.35,
+  "candidates": 2561,
+  "clusters": 2515,
+  "test_decisions": {
+    "violation": 10,
+    "no_violation": 10
+  },
+  "train_decisions": {
+    "violation": 35,
+    "no_violation": 35
+  },
+  "test_articles": {
+    "2": 1,
+    "3": 3,
+    "5": 3,
+    "6": 8,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "14": 0,
+    "P1-1": 5
+  },
+  "train_articles": {
+    "2": 1,
+    "3": 4,
+    "5": 16,
+    "6": 22,
+    "8": 3,
+    "9": 0,
+    "10": 3,
+    "11": 0,
+    "14": 7,
+    "P1-1": 14
+  }
+}
