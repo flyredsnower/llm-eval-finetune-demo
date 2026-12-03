@@ -5,6 +5,7 @@ A small, reproducible experiment: turn "decision records" (source text, decision
 LoRA fine-tune a small open model on a held-out split, and compare against few-shot prompting.
 
 This is a self-directed portfolio demo on a public dataset. It is not client work and makes no claim about prior engagements.
+I designed the experiment (data, split and leakage rules, scorers, statistics) and directed the build with AI coding agents (Claude Code); every number comes from a logged run that can be re-run with the commands below.
 Read [WRITEUP.md](WRITEUP.md) first (plain-English summary on top, results, limitations).
 
 ## Data
