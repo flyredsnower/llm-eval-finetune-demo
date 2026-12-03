@@ -25,21 +25,23 @@ The value of this repo is the method (clean split, repeated runs, honest error b
 | claude-sonnet-4-6 | 4-shot | 5 | 73.0% (SD 2.7; CI 53-90) | 81.5% (77-86) | 0/100 |
 | claude-sonnet-5-5 | 0-shot | 5 | 70.0% (SD 3.5; CI 50-89) | 79.8% (74-86) | 17/100 |
 | claude-sonnet-5-5 | 4-shot | 5 | 69.0% (SD 5.5; CI 49-88) | 81.2% (75-87) | 16/100 |
-| Qwen2.5-0.5B base | 0-shot | - | *eval running, to be added* | | |
-| Qwen2.5-0.5B + LoRA | 0-shot | - | *eval running, to be added* | | |
-| Qwen2.5-0.5B base | 2-shot | - | *eval running, to be added* | | |
+| Qwen2.5-0.5B base | 0-shot | 3 | 36.7% (SD 2.9; CI 23-50) | 36.7% (31-42) | 8/60 |
+| Qwen2.5-0.5B + LoRA | 0-shot | 3 | 63.3% (SD 12.6; CI 50-77) | 40.4% (35-46) | 0/60 |
+| Qwen2.5-0.5B base | 2-shot | - | *eval still running on the VM when this commit was made; not reported* | | |
 
 Full table with paired differences: `results/results.md`. Key paired comparisons (item-level bootstrap): Sonnet 4.6 vs Haiku (0-shot) +18 pts accuracy, CI [+4, +35] - the only difference that clearly excludes zero;
 4-shot vs 0-shot is -7 [-20, +2] (Haiku), -2 [-15, +9] (Sonnet 4.6), -1 [-3, 0] (Sonnet 5.5): no sign that few-shot helped.
 
 Observations worth knowing:
 - Every model over-predicts "violation" (63-73% of answers vs 50% true), because most ECtHR cases end in violations in the models' prior. Haiku 4-shot sits at exactly 50% in all five runs, i.e. no skill above the base rate.
-- **claude-sonnet-5-5 left 17/100 (0-shot) and 16/100 (4-shot) outputs unparsed.** I inspected one: instead of following the format it identified the real case from memory ("closely matches ... Siałkowska v. Poland (2007)") and ran past the 300-token limit before writing `DECISION:`. Unparsed outputs count as wrong in the table, so its true accuracy on parsed answers is higher (about 84% of 0-shot answers parsed). I did not re-run with a larger limit. This also hints at **training-data contamination**: ECtHR judgments are public and likely seen in pre-training, so these numbers may overstate real-world skill on unseen decisions.
+- **claude-sonnet-5-5 left 17/100 (0-shot) and 16/100 (4-shot) outputs unparsed.** I inspected one: instead of following the format it identified the real case from memory ("closely matches ... Siałkowska v. Poland (2007)") and ran past the 300-token limit before writing `DECISION:`. Unparsed outputs count as wrong in the table, so accuracy among the answers that did parse is higher (0-shot: 70 correct of 83 parsed, about 84%). I did not re-run with a larger limit. This also hints at **training-data contamination**: ECtHR judgments are public and likely seen in pre-training, so these numbers may overstate real-world skill on unseen decisions.
 - Rubric scores sit at ~80-83% for all models and do not separate them; the rubric is a reasoning-hygiene check, not a correctness measure.
 - Estimated API spend for all runs about $3.5 plus <$0.5 for rationales, smoke tests and local-eval grading (list prices, from logged token counts).
 
 ## Fine-tuning result
-Training completed (details above). The held-out evaluation of base vs LoRA (and base 2-shot) on the same 20 cases with the same scorers is running on CPU; numbers will be added to the table above when it finishes.
+Same 20 held-out cases, same scorers, 3 sampled runs each (temperature 0.7). The LoRA model scored **63.3%** vs **36.7%** for the base model: +26.7 points, paired item-bootstrap 95% CI [+8.3, +43.3], which excludes zero. Rubric score: +3.8 points, CI [-2.5, +10.0], not distinguishable from zero.
+
+How to read this: the base 0.5B model is *below* coin-flip partly because it often breaks the output format (8/60 unparsed) and leans toward no_violation (it says violation only 33% of the time); LoRA mostly fixed the format (0/60 unparsed) and pushed predictions toward 'violation' (53%). So a good part of the gain is learning the answer format and the label base rate, not legal understanding. The LoRA model's result also swings a lot between its own 3 runs (SD 12.6 points), is a single training run with one seed, and at 63% its CI (50-77) still includes 50% and overlaps Claude Haiku 0-shot (57%). It does not match Sonnet 4.6 (75%), though the gap is not statistically established either.
 
 ## Limitations (please read)
 1. **n = 20 test items.** 95% CIs are about +/-20 points. Only the Sonnet 4.6 vs Haiku gap is clearly outside noise. Do not read rankings between neighbouring rows as real.

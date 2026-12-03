@@ -125,9 +125,67 @@
    "unparsed_outputs": 16,
    "predicted_violation_rate": 0.65,
    "est_api_cost_usd": 0.873
+  },
+  {
+   "model": "Qwen2.5-0.5B + LoRA (fine-tuned)",
+   "setting": "0-shot",
+   "epochs": 3,
+   "n_items": 20,
+   "decision_accuracy": {
+    "mean": 0.6333333333333333,
+    "epoch_sd": 0.12583057392117916,
+    "ci_lo": 0.4999999999999999,
+    "ci_hi": 0.7666666666666666
+   },
+   "rubric_score": {
+    "mean": 0.4041666666666667,
+    "epoch_sd": 0.03145764348029479,
+    "ci_lo": 0.35,
+    "ci_hi": 0.45833333333333337
+   },
+   "unparsed_outputs": 0,
+   "predicted_violation_rate": 0.533,
+   "est_api_cost_usd": 0.097
+  },
+  {
+   "model": "Qwen2.5-0.5B base",
+   "setting": "0-shot",
+   "epochs": 3,
+   "n_items": 20,
+   "decision_accuracy": {
+    "mean": 0.36666666666666664,
+    "epoch_sd": 0.028867513459481315,
+    "ci_lo": 0.2333333333333333,
+    "ci_hi": 0.5000000000000001
+   },
+   "rubric_score": {
+    "mean": 0.36666666666666664,
+    "epoch_sd": 0.03818813079129867,
+    "ci_lo": 0.3083333333333333,
+    "ci_hi": 0.4208333333333334
+   },
+   "unparsed_outputs": 8,
+   "predicted_violation_rate": 0.333,
+   "est_api_cost_usd": 0.099
   }
  ],
  "paired_differences": [
+  {
+   "a": "Qwen2.5-0.5B + LoRA (fine-tuned) / 0-shot",
+   "b": "Qwen2.5-0.5B base / 0-shot",
+   "metric": "acc",
+   "mean_diff": 0.26666666666666666,
+   "ci_lo": 0.08333333333333334,
+   "ci_hi": 0.4333333333333334
+  },
+  {
+   "a": "Qwen2.5-0.5B + LoRA (fine-tuned) / 0-shot",
+   "b": "Qwen2.5-0.5B base / 0-shot",
+   "metric": "rub",
+   "mean_diff": 0.0375,
+   "ci_lo": -0.024999999999999998,
+   "ci_hi": 0.1
+  },
   {
    "a": "claude-sonnet-4-6 / 0-shot",
    "b": "claude-haiku-4-5 / 0-shot",
@@ -142,7 +200,7 @@
    "metric": "rub",
    "mean_diff": -0.015000000000000003,
    "ci_lo": -0.0675,
-   "ci_hi": 0.039999999999999994
+   "ci_hi": 0.0375
   },
   {
    "a": "claude-haiku-4-5 / 4-shot",
@@ -158,7 +216,7 @@
    "metric": "rub",
    "mean_diff": -0.034999999999999996,
    "ci_lo": -0.085,
-   "ci_hi": 0.01000000000000002
+   "ci_hi": 0.010000000000000026
   },
   {
    "a": "claude-sonnet-4-6 / 4-shot",
@@ -173,8 +231,8 @@
    "b": "claude-sonnet-4-6 / 0-shot",
    "metric": "rub",
    "mean_diff": -0.002500000000000008,
-   "ci_lo": -0.05000000000000001,
-   "ci_hi": 0.04749999999999999
+   "ci_lo": -0.05249999999999999,
+   "ci_hi": 0.045000000000000005
   },
   {
    "a": "claude-sonnet-5-5 / 4-shot",
@@ -189,15 +247,15 @@
    "b": "claude-sonnet-5-5 / 0-shot",
    "metric": "rub",
    "mean_diff": 0.015,
-   "ci_lo": -0.034999999999999996,
-   "ci_hi": 0.062499999999999986
+   "ci_lo": -0.03250000000000001,
+   "ci_hi": 0.06000000000000001
   },
   {
    "a": "claude-sonnet-5-5 / 0-shot",
    "b": "claude-sonnet-4-6 / 0-shot",
    "metric": "acc",
    "mean_diff": -0.05,
-   "ci_lo": -0.2,
+   "ci_lo": -0.21000000000000002,
    "ci_hi": 0.1
   },
   {
@@ -206,7 +264,7 @@
    "metric": "rub",
    "mean_diff": -0.019999999999999997,
    "ci_lo": -0.07999999999999999,
-   "ci_hi": 0.0375
+   "ci_hi": 0.03750000000000001
   }
  ],
  "majority_baseline_accuracy": 0.5
